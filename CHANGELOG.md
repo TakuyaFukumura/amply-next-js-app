@@ -5,6 +5,14 @@
 フォーマットは [Keep a Changelog](https://keepachangelog.com/ja/1.0.0/) に基づいており、
 このプロジェクトは [Semantic Versioning](https://semver.org/lang/ja/) に従っています。
 
+## [0.7.1] - 2026-12-13
+
+### Changed
+
+- Next.jsを16.5.1に更新し、セキュリティ修正を適用
+
+- 商用電源側の契約アンペア上限の初期値を30Aに変更
+
 ## [0.7.0] - 2026-10-20
 
 ### Added

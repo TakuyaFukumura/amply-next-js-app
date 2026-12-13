@@ -499,7 +499,7 @@ function ApplianceList({appliances, onToggle, onEdit}: {
 
 export default function AmpereDashboard() {
     const [dashboard, setDashboard] = useState<DashboardState>({status: 'loading'});
-    const [limitTenths, setLimitTenths] = useState(200);
+    const [limitTenths, setLimitTenths] = useState(300);
     const [editingId, setEditingId] = useState<string | null>(null);
     const requestController = useRef<AbortController | null>(null);
 
@@ -525,7 +525,7 @@ export default function AmpereDashboard() {
         const controller = new AbortController();
         requestController.current = controller;
         setDashboard({status: 'loading'});
-        setLimitTenths(200);
+        setLimitTenths(300);
         setEditingId(null);
         void requestCatalog(controller.signal)
             .then((appliances) => {

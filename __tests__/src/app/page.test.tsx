@@ -37,8 +37,8 @@ describe('Home', () => {
         expect(totalHeading.compareDocumentPosition(safetyNote) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
         fireEvent.click(screen.getByRole('switch', {name: '冷蔵庫を集計に含める'}));
         expect(screen.getByRole('heading', {name: '2.5A'})).toBeInTheDocument();
-        expect(screen.getByText('（12.5%）')).toBeInTheDocument();
-        expect(screen.getByText('(12.5%)')).toBeInTheDocument();
+        expect(screen.getByText('（8.3%）')).toBeInTheDocument();
+        expect(screen.getByText('(8.3%)')).toBeInTheDocument();
 
         const limitSelect = screen.getByRole('combobox', {name: '商用電源の契約アンペア数'});
         fireEvent.change(limitSelect, {target: {value: '100'}});
@@ -92,7 +92,7 @@ describe('Home', () => {
         await screen.findByRole('heading', {name: '登録家電一覧'});
 
         const limitSelect = screen.getByRole('combobox', {name: '商用電源の契約アンペア数'});
-        expect(limitSelect).toHaveValue('200');
+        expect(limitSelect).toHaveValue('300');
         expect(within(limitSelect).getAllByRole('option').map((option) => option.textContent)).toEqual([
             '10A',
             '20A',
@@ -277,6 +277,7 @@ describe('Home', () => {
         fireEvent.click(screen.getByRole('button', {name: '再試行'}));
         expect(await screen.findByRole('heading', {name: '登録家電一覧'})).toBeInTheDocument();
         expect(fetchMock.mock.calls.length).toBeGreaterThanOrEqual(2);
+        expect(screen.getByRole('combobox', {name: '商用電源の契約アンペア数'})).toHaveValue('300');
     });
 
     it('adds a user appliance as enabled and distinguishes starting state', async () => {
