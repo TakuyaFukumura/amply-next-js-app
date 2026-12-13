@@ -5,6 +5,12 @@
 フォーマットは [Keep a Changelog](https://keepachangelog.com/ja/1.0.0/) に基づいており、
 このプロジェクトは [Semantic Versioning](https://semver.org/lang/ja/) に従っています。
 
+## [Unreleased]
+
+### Changed
+
+- 商用電源側の契約アンペア上限の初期値を30Aに変更
+
 ## [0.7.0] - 2026-10-20
 
 ### Added
